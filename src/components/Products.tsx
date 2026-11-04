@@ -67,9 +67,12 @@ const Products = () => {
               {Array.isArray(eduProducts) && eduProducts.map((product, index) => (
                 <div key={`edu-${index}`} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
                   <div className="product-card glass-panel" style={{ cursor: 'default' }}>
-                    <div className="product-img-wrapper">
-                      {/* Using the last image in the array for edu products */}
-                      <img src={productImages[productImages.length - 1]} alt={product.title} className="product-img" />
+                    <div className="product-img-wrapper" style={index === 0 ? { display: 'flex', justifyContent: 'center', alignItems: 'center', background: '#f5f5f5' } : undefined}>
+                      <img 
+                        src={index === 0 ? "/assets/pohuascolar/BigLogoPohuaScolar.svg" : productImages[productImages.length - 1]} 
+                        alt={product.title} 
+                        className={index === 0 ? "product-logo" : "product-img"} 
+                      />
                     </div>
                     <div className="product-content">
                       <h3 className="product-card-title">{product.title}</h3>

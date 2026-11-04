@@ -55,7 +55,8 @@ const Navbar = () => {
       label: t('nav.products'), 
       href: '#/products',
       dropdown: [
-        { label: t('pacs.title'), href: '#/products/pacs' }
+        { label: t('pacs.title'), href: '#/products/pacs' },
+        { label: 'PohuaScolar', href: '#/products/pohuascolar' }
       ]
     },
     { label: t('nav.about'), href: '#/about' },
