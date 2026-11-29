@@ -1,0 +1,318 @@
+.product-showcase-section {
+  --showcase-accent: var(--accent-orange);
+  --showcase-bg: #fff5f0;
+  --showcase-glow: rgba(255, 69, 0, 0.16);
+  --showcase-tint-hover: rgba(255, 69, 0, 0.08);
+
+  width: 100%;
+  background: var(--showcase-bg);
+  padding: 4rem 0 4.25rem 0;
+  position: relative;
+  overflow: clip;
+  outline: none;
+}
+
+.product-showcase-section.showcase-accent-pohua {
+  --showcase-accent: #0b775d;
+  --showcase-bg: #f0fbf7;
+  --showcase-glow: rgba(11, 119, 93, 0.16);
+  --showcase-tint-hover: rgba(11, 119, 93, 0.09);
+}
+
+.showcase-header {
+  text-align: center;
+  margin-bottom: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.5rem;
+}
+
+/* 3D Exterior Zoetrope Cylinder Stage */
+.showcase-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(270px, 50vh, 500px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 2200px;
+  perspective-origin: 50% 48%;
+  overflow-x: clip;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.showcase-zoetrope-drum {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.showcase-slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--panel-width, min(52vw, 680px));
+  max-height: 92%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition:
+    opacity 0.55s ease,
+    filter 0.55s ease;
+}
+
+.showcase-slide-frame {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.showcase-slide-img {
+  display: block;
+  max-width: 100%;
+  max-height: clamp(220px, 44vh, 445px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09);
+  transition: box-shadow 0.45s ease;
+}
+
+/* Exterior Zoetrope States */
+.showcase-slide.is-front {
+  opacity: 1;
+  filter: saturate(1);
+  z-index: 3;
+}
+
+.showcase-slide.is-front .showcase-slide-img {
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.14),
+    0 6px 20px var(--showcase-glow);
+}
+
+.showcase-slide.is-near {
+  opacity: 0.72;
+  filter: saturate(0.75);
+  z-index: 2;
+  cursor: pointer;
+}
+
+.showcase-slide.is-near:hover {
+  opacity: 0.96;
+  filter: saturate(1);
+}
+
+.showcase-slide.is-far {
+  opacity: 0.25;
+  filter: saturate(0.5);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.showcase-slide.is-back {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Soft Edge Fade Masks Blending Seamlessly into Section Tint */
+.showcase-edge-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(24px, 7vw, 110px);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.showcase-edge-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--showcase-bg) 0%, transparent 100%);
+}
+
+.showcase-edge-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--showcase-bg) 0%, transparent 100%);
+}
+
+/* Caption */
+.showcase-active-caption {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 1.25rem auto 0 auto;
+  padding: 0 1.5rem;
+  max-width: 720px;
+  animation: captionFadeIn 0.35s ease;
+}
+
+@keyframes captionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Unified Integrated Control Bar */
+.showcase-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem auto 0 auto;
+  padding: 0 1rem;
+}
+
+.showcase-control-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 0.3rem 0.45rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.showcase-nav-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--text-primary);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.showcase-nav-btn:hover {
+  background: var(--showcase-tint-hover);
+  color: var(--showcase-accent);
+}
+
+.showcase-progress-bars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.showcase-bar-btn {
+  background: transparent;
+  border: none;
+  padding: 10px 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.showcase-bar-track {
+  display: block;
+  width: 18px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.14);
+  position: relative;
+  overflow: hidden;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.showcase-bar-btn:hover .showcase-bar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.showcase-bar-btn.active .showcase-bar-track {
+  width: 44px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.showcase-bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--showcase-accent);
+  transform-origin: left center;
+  animation: slideProgress 5.5s linear forwards;
+}
+
+.showcase-bar-fill.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes slideProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .product-showcase-section {
+    padding: 3rem 0 3.25rem 0;
+  }
+
+  .showcase-stage {
+    height: clamp(220px, 42vh, 340px);
+    perspective: 1400px;
+  }
+
+  .showcase-slide-img {
+    max-height: clamp(190px, 37vh, 300px);
+  }
+
+  .showcase-slide.is-near {
+    opacity: 0.45;
+  }
+
+  .showcase-slide.is-far {
+    opacity: 0;
+  }
+
+  .showcase-control-bar {
+    gap: 0.4rem;
+    padding: 0.25rem 0.35rem;
+  }
+
+  .showcase-nav-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .showcase-progress-bars {
+    gap: 4px;
+  }
+
+  .showcase-bar-btn {
+    padding: 10px 1px;
+  }
+
+  .showcase-bar-track {
+    width: 11px;
+  }
+
+  .showcase-bar-btn.active .showcase-bar-track {
+    width: 26px;
+  }
+}

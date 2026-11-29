@@ -1,7 +1,9 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Globe, Database, Cpu, Check, Download, Smartphone, ChevronDown, ChevronUp, X } from 'lucide-react';
 import SavingsComparison from './SavingsComparison';
+import ProductAsciiBg from './ProductAsciiBg';
+import ProductShowcaseCarousel from './ProductShowcaseCarousel';
 import './ProductPacs.css';
 
 const ProductPacs = () => {
@@ -22,54 +24,23 @@ const ProductPacs = () => {
     { title: t('pacs.obj3_title'), desc: t('pacs.obj3_desc'), icon: <Cpu size={32} />, isSoon: true },
   ];
 
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const mediaImages = [
-    "/assets/pacs/screenshot1.png",
-    "/assets/pacs/screenshot2.png",
-    "/assets/pacs/screenshot3.png",
-    "/assets/pacs/screenshot4.png",
-    "/assets/pacs/screenshot5.png",
-    "/assets/pacs/screenshot6.png",
-    "/assets/pacs/screenshot7.png",
-    "/assets/pacs/screenshot8.png",
-    "/assets/pacs/screenshot10.png"
+  const mediaSlides = [
+    { src: "/assets/pacs/screenshot1.png", alt: t('pacs.slide_captions.0'), caption: t('pacs.slide_captions.0') },
+    { src: "/assets/pacs/screenshot2.png", alt: t('pacs.slide_captions.1'), caption: t('pacs.slide_captions.1') },
+    { src: "/assets/pacs/screenshot3.png", alt: t('pacs.slide_captions.2'), caption: t('pacs.slide_captions.2') },
+    { src: "/assets/pacs/screenshot4.png", alt: t('pacs.slide_captions.3'), caption: t('pacs.slide_captions.3') },
+    { src: "/assets/pacs/screenshot5.png", alt: t('pacs.slide_captions.4'), caption: t('pacs.slide_captions.4') },
+    { src: "/assets/pacs/screenshot6.png", alt: t('pacs.slide_captions.5'), caption: t('pacs.slide_captions.5') },
+    { src: "/assets/pacs/screenshot7.png", alt: t('pacs.slide_captions.6'), caption: t('pacs.slide_captions.6') },
+    { src: "/assets/pacs/screenshot8.png", alt: t('pacs.slide_captions.7'), caption: t('pacs.slide_captions.7') },
+    { src: "/assets/pacs/screenshot10.png", alt: t('pacs.slide_captions.8'), caption: t('pacs.slide_captions.8') },
   ];
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const next = currentSlide === mediaImages.length - 1 ? 0 : currentSlide + 1;
-      if (carouselRef.current) {
-        const slideWidth = carouselRef.current.children[0]?.clientWidth || carouselRef.current.offsetWidth * 0.7;
-        carouselRef.current.scrollTo({
-          left: next * slideWidth,
-          behavior: 'smooth'
-        });
-      }
-      setCurrentSlide(next);
-    }, 5000);
-    return () => clearTimeout(timer);
-  }, [currentSlide, mediaImages.length]);
-
-  const handleCarouselScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    if (!carouselRef.current) return;
-    const scrollLeft = e.currentTarget.scrollLeft;
-    const slideWidth = carouselRef.current.children[0]?.clientWidth || e.currentTarget.offsetWidth * 0.7;
-    const newSlide = Math.round(scrollLeft / slideWidth);
-    if (newSlide !== currentSlide && newSlide >= 0 && newSlide < mediaImages.length) {
-      setCurrentSlide(newSlide);
-    }
-  };
 
   return (
     <div className="product-page">
       {/* Product Hero */}
       <section className="product-hero-centered">
-        {/* Heartbeat Water Ripple Animation */}
-        <div className="heartbeat-ripple-container">
-          <div className="ripple-grid ripple-1"></div>
-          <div className="ripple-grid ripple-2"></div>
-        </div>
+        <ProductAsciiBg variant="pacs" />
 
         <div className="container text-center">
           <div className="hero-centered-content animate-fade-in">
@@ -89,44 +60,8 @@ const ProductPacs = () => {
         </div>
       </section>
 
-      {/* Media Showcase: Carousel */}
-      <section className="product-media-showcase bg-secondary">
-        <div className="media-carousel-container">
-          <div 
-            className="media-carousel" 
-            ref={carouselRef}
-            onScroll={handleCarouselScroll}
-          >
-            {mediaImages.map((src, idx) => (
-              <img 
-                key={idx} 
-                src={src} 
-                alt={`Dashboard ${idx + 1}`} 
-                className={idx === currentSlide ? 'active-slide' : 'inactive-slide'}
-              />
-            ))}
-          </div>
-          <div className="carousel-dots">
-            {mediaImages.map((_, idx) => (
-              <button 
-                key={idx} 
-                className={`carousel-dot ${currentSlide === idx ? 'active' : ''}`}
-                onClick={() => {
-                  setCurrentSlide(idx);
-                  if (carouselRef.current) {
-                    const slideWidth = carouselRef.current.children[0]?.clientWidth || carouselRef.current.offsetWidth * 0.7;
-                    carouselRef.current.scrollTo({
-                      left: idx * slideWidth,
-                      behavior: 'smooth'
-                    });
-                  }
-                }}
-                aria-label={`Go to slide ${idx + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Media Showcase: 3D Perspective Carousel */}
+      <ProductShowcaseCarousel accent="pacs" slides={mediaSlides} />
 
       {/* Objectives & Scope */}
       <section className="product-objectives-section">

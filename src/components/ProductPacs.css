@@ -8,15 +8,34 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100vh;
-  padding: 180px 0 80px 0;
+  height: 100vh;
+  min-height: 680px;
+  padding: 84px 0 175px 0;
   background-color: var(--bg-primary);
-  background-image: 
-    linear-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+  background-size: 60px 60px;
   background-position: center center;
   overflow: hidden;
+}
+
+.product-hero-centered::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 10%, var(--bg-primary) 82%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.product-ascii-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .hero-glow-orb {
@@ -33,7 +52,7 @@
 
 .hero-centered-content {
   max-width: 900px;
-  margin: 0 auto var(--space-xl) auto;
+  margin: 0 auto;
   position: relative;
   z-index: 10;
 }
@@ -64,7 +83,7 @@
   font-size: clamp(1.125rem, 2vw, 1.25rem);
   color: var(--text-secondary);
   line-height: 1.6;
-  margin: 0 auto var(--space-xl) auto;
+  margin: 0 auto 1.75rem auto;
   font-weight: 300;
   max-width: 800px;
 }
@@ -174,105 +193,6 @@
   line-height: 1.6;
   color: var(--text-secondary);
   margin: 0;
-}
-
-/* Media Showcase Section */
-.product-media-showcase {
-  padding: 0; /* No padding so it touches the hero */
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
-}
-
-.media-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-xl);
-}
-
-.media-carousel-container {
-  width: 100%;
-  background: var(--bg-primary);
-  padding: 3rem 0 4.5rem 0; /* Increased top and bottom padding */
-  position: relative;
-  overflow: hidden;
-  border-top: 2px solid var(--accent-orange);
-  border-bottom: 2px solid var(--accent-orange);
-}
-
-.media-carousel {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none; /* Firefox */
-  width: 100%;
-  aspect-ratio: 24/9;
-  max-height: 65vh;
-  align-items: center;
-  box-sizing: border-box;
-}
-
-.media-carousel::-webkit-scrollbar {
-  display: none; /* Safari and Chrome */
-}
-
-.carousel-dots {
-  position: absolute;
-  bottom: 1.5rem; /* Lifted up slightly within the new padding space */
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 12px;
-  z-index: 10;
-  background: rgba(0,0,0,0.5);
-  padding: 10px 16px;
-  border-radius: 0; /* Square edges for the container */
-}
-
-.carousel-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 0; /* Square buttons */
-  background: rgba(255,255,255,0.4);
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition: all 0.3s ease;
-}
-
-.carousel-dot.active {
-  background: var(--accent-orange);
-  transform: scale(1.2);
-}
-
-.carousel-dot:hover:not(.active) {
-  background: rgba(255,255,255,0.8);
-}
-
-.media-carousel img {
-  scroll-snap-align: center;
-  flex: 0 0 70%;
-  width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  object-position: center center;
-  transition: filter 0.5s ease, transform 0.5s ease;
-  filter: brightness(0.4) blur(1px);
-  transform: scale(0.9);
-}
-
-/* Offset so first/last images can snap to center */
-.media-carousel img:first-child {
-  margin-left: 15%; /* (100% - 70%) / 2 */
-}
-
-.media-carousel img:last-child {
-  margin-right: 15%; /* (100% - 70%) / 2 */
-}
-
-.media-carousel img.active-slide {
-  filter: brightness(1) blur(0px);
-  transform: scale(1);
 }
 
 
@@ -717,52 +637,9 @@
 
 @media (max-width: 768px) {
   .product-hero-centered {
-    padding-top: 120px;
-    padding-bottom: 60px;
+    height: auto;
+    min-height: 100svh;
+    padding-top: 92px;
+    padding-bottom: 155px;
   }
-}
-
-/* Heartbeat Water Ripple Animation */
-.heartbeat-ripple-container {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.ripple-grid {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  /* Exactly the same size as the base grid, but orange */
-  background-image: 
-    linear-gradient(rgba(255, 69, 0, 0.7) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(255, 69, 0, 0.7) 2px, transparent 2px);
-  background-size: 40px 40px;
-  background-position: center center;
-  
-  /* Mask to create a medium expanding ring */
-  -webkit-mask-image: radial-gradient(circle, transparent 43%, black 50%, transparent 57%);
-  mask-image: radial-gradient(circle, transparent 43%, black 50%, transparent 57%);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-}
-
-/* Animations and timings for Heartbeat (Lub-Dub) */
-.ripple-1 { animation: wave-mask-lub 2s infinite cubic-bezier(0.1, 0.8, 0.3, 1); }
-.ripple-2 { animation: wave-mask-dub 2s infinite cubic-bezier(0.1, 0.8, 0.3, 1); }
-
-@keyframes wave-mask-lub {
-  0% { -webkit-mask-size: 0vmax 0vmax; mask-size: 0vmax 0vmax; opacity: 1; }
-  60% { -webkit-mask-size: 200vmax 200vmax; mask-size: 200vmax 200vmax; opacity: 0; }
-  100% { -webkit-mask-size: 200vmax 200vmax; mask-size: 200vmax 200vmax; opacity: 0; }
-}
-
-@keyframes wave-mask-dub {
-  0%, 14.9% { -webkit-mask-size: 0vmax 0vmax; mask-size: 0vmax 0vmax; opacity: 0; }
-  15% { -webkit-mask-size: 0vmax 0vmax; mask-size: 0vmax 0vmax; opacity: 1; }
-  75% { -webkit-mask-size: 200vmax 200vmax; mask-size: 200vmax 200vmax; opacity: 0; }
-  100% { -webkit-mask-size: 200vmax 200vmax; mask-size: 200vmax 200vmax; opacity: 0; }
 }

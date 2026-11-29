@@ -1,10 +1,10 @@
 .hero {
   position: relative;
   height: 100vh;
-  min-height: 700px;
+  min-height: 600px;
   display: flex;
   align-items: center;
-  padding-top: 60px;
+  padding: 72px 0 12px 0;
   overflow: hidden;
   background-color: var(--bg-primary);
 }
@@ -65,16 +65,53 @@
   z-index: 1;
   will-change: transform, opacity;
   width: 100%;
+  max-width: 100%;
+  height: 100%;
+  padding: 0 clamp(0.5rem, 1.5vw, 1.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
 }
 
 .hero-content {
-  max-width: 900px;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  /* Centered again for cleaner look */
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+}
+
+.hero-ascii-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-ascii-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .hero-badge {
@@ -163,52 +200,16 @@
   }
 }
 
-/* Background Logo styles */
-.hero-bg-logo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -55%);
-  width: 95%;
-  max-width: 1400px;
-  height: 70%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.35;
-}
-
-.bg-logo-img {
-  position: absolute;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.bg-logo-empty {
-  opacity: 0.7; /* Visible outline, gets covered by solid fill */
-  will-change: clip-path;
-  transition: clip-path 0.6s ease-out;
-}
-
-.bg-logo-filled {
-  opacity: 1; /* Solid, covers the outline completely */
-  will-change: clip-path;
-  transition: clip-path 0.6s ease-out;
-}
-
 /* Mobile Overrides */
 @media (max-width: 768px) {
   .hero {
-    min-height: auto;
-    padding-top: 100px;
-    padding-bottom: 80px;
+    height: 100svh;
+    min-height: 560px;
+    padding: 72px 0 16px 0;
+  }
+  .hero-ascii-canvas {
+    width: 100%;
+    height: 100%;
   }
   .hero-title {
     font-size: 2.75rem; /* Better scale for mobile */
